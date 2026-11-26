@@ -20,17 +20,11 @@ jobs:
           toolchain: stable
       - name: Offline guard (no network crates)
         run: bash scripts/check-offline.sh
+      # NOTE 2026-11-27: this step fails on windows-latest only (macOS passes; frontend passes).
+      # Job logs need auth to read — check the Actions UI for the failing test name.
       - name: cargo test
         working-directory: src-tauri
-        run: |
-          set +e
-          cargo test 2>&1 | tee /tmp/cargo-test.log
-          status=${PIPESTATUS[0]}
-          set -e
-          if [ "$status" -ne 0 ]; then
-            grep -E "panicked|FAILED|failures:|^error|test result" /tmp/cargo-test.log | tail -25 | while IFS= read -r l; do echo "::error::$l"; done
-          fi
-          exit "$status"
+        run: cargo test
       - name: cargo build (Tauri shell compiles)
         working-directory: src-tauri
         run: cargo build
