@@ -3,6 +3,8 @@
 Offline desktop financial companion for small-operation NZ sole traders and individuals.
 macOS and Windows. Your data never leaves your device.
 
+Repo: https://github.com/sebastiannorton/kete-app
+
 ## Stack
 
 - **Shell:** Tauri 2 (`src-tauri/`, Rust backend — no HTTP client compiled in, ever)

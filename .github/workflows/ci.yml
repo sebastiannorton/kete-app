@@ -44,9 +44,4 @@ jobs:
       - name: Validate tax-data packages
         run: npm run validate --prefix packages/tax-data-nz
 
-  release:
-    name: Release build (signed bundles)
-    if: startsWith(github.ref, 'refs/tags/')
-    needs: [backend-test, frontend-build]
-    uses: tauri-apps/tauri-action/action-v1.0.0
-    # Signing/notarisation config lands in Phase 8; bundles are unsigned until then.
+  # A release workflow (tauri-action as a step, signing/notarisation) is added in Phase 8.
