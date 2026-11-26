@@ -21,6 +21,17 @@ npm run tauri dev    # run the app (needs Xcode on macOS / MSVC on Windows)
 npm run build        # typecheck + build frontend to dist/
 ```
 
+**Workflow: test locally, then push.** Run the full local check before every push —
+CI on GitHub is a backstop, not the test loop (Windows `cargo test` is red at the
+moment; see `docs/decisions/2026-11-27-open-issue-windows-ci-cargo-test.md`):
+
+```sh
+cd src-tauri && cargo test && cd ..   # backend tests
+bash scripts/check-offline.sh          # offline guarantee: no network crates compiled
+npm run validate --prefix packages/tax-data-nz
+npm run build                          # frontend typecheck + build
+```
+
 ## Offline guarantee
 
 No accounts, no cloud, no telemetry, no network code. Enforced at compile time —
