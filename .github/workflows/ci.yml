@@ -22,7 +22,15 @@ jobs:
         run: bash scripts/check-offline.sh
       - name: cargo test
         working-directory: src-tauri
-        run: cargo test
+        run: cargo test 2>&1 | tee /tmp/cargo-test.log
+      - name: DEBUG report failure tail to commit status
+        if: failure()
+        run: |
+          TAIL=$(tail -c 240 /tmp/cargo-test.log | tr '\n' ' ')
+          curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/statuses/${{ github.sha }}" \
+            -d "{\"state\":\"error\",\"context\":\"ci-debug\",\"description\":\"${TAIL//\"/\\\"}\"}" || true
       - name: cargo build (Tauri shell compiles)
         working-directory: src-tauri
         run: cargo build
