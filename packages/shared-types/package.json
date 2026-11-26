@@ -1,0 +1,8 @@
+{
+  "name": "@kete/shared-types",
+  "version": "0.1.0",
+  "description": "TypeScript types matching the Rust models in src-tauri. Hand-maintained mirror for now; generation via ts-rs is wired when the command surface stabilises.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts"
+}

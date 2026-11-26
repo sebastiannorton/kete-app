@@ -1,0 +1,10 @@
+{
+  "name": "@kete/tax-data-nz",
+  "version": "1.0.0",
+  "description": "Versioned New Zealand tax rates with IRD citations. Shipped as data files; updated by installing a new file (no auto-update).",
+  "type": "module",
+  "files": ["data", "schemas"],
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  }
+}

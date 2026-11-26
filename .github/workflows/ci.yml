@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend-test:
+    name: Rust backend (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: dtolnay/rust-toolchain@v1
+        with:
+          toolchain: stable
+      - name: Offline guard (no network crates)
+        run: bash scripts/check-offline.sh
+      - name: cargo test
+        working-directory: src-tauri
+        run: cargo test
+      - name: cargo build (Tauri shell compiles)
+        working-directory: src-tauri
+        run: cargo build
+
+  frontend-build:
+    name: Frontend build (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 26
+      - run: npm ci
+      - run: npm run build
+      - name: Validate tax-data packages
+        run: npm run validate --prefix packages/tax-data-nz
+
+  release:
+    name: Release build (signed bundles)
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [backend-test, frontend-build]
+    uses: tauri-apps/tauri-action/action-v1.0.0
+    # Signing/notarisation config lands in Phase 8; bundles are unsigned until then.

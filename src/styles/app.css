@@ -1,0 +1,133 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f6f5f1;
+  color: #24211c;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.75rem 1.5rem;
+  background: #24341c;
+  color: #f6f5f1;
+}
+
+.app-header h1 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.app-header nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-btn {
+  background: transparent;
+  color: #d6d1bb;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.nav-btn.active {
+  background: #3a5230;
+  color: #fff;
+}
+
+.app-main {
+  padding: 1.5rem;
+}
+
+.view h2 {
+  margin-top: 0;
+}
+
+.loading,
+.onboarding {
+  padding: 3rem;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.onboarding section,
+.setting-row {
+  margin-bottom: 1.5rem;
+}
+
+.choice-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.choice {
+  border: 1px solid #b9b4a4;
+  background: #fff;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.choice.active {
+  border-color: #24341c;
+  background: #e6efe0;
+  font-weight: 600;
+}
+
+.primary {
+  background: #24341c;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.4rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-btn {
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  border: 1px solid #24341c;
+  background: transparent;
+  color: #24341c;
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.tooltip-popup {
+  position: absolute;
+  z-index: 10;
+  left: 1.6rem;
+  top: -0.5rem;
+  width: 18rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: #fff;
+  border: 1px solid #b9b4a4;
+  border-radius: 8px;
+  padding: 0.75rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  font-size: 0.85rem;
+}

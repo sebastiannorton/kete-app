@@ -1,0 +1,56 @@
+{
+  "package": "tax-data-nz",
+  "package_version": "1.0.0",
+  "tax_year": "2026-2027",
+  "tax_year_dates": { "start": "2026-04-01", "end": "2027-03-31" },
+  "currency": "NZD",
+  "citation": {
+    "source": "Inland Revenue (IRD), New Zealand",
+    "retrieved_on": "2026-11-27",
+    "pages": [
+      {
+        "topic": "Income tax rates for individuals (PAYE tax codes)",
+        "url": "https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/tax-rates-for-individuals"
+      },
+      {
+        "topic": "ACC earners' levy rates and maximum earnings",
+        "url": "https://www.ird.govt.nz/income-tax/income-tax-for-individuals/acc-clients-and-carers/acc-earners-levy-rates"
+      },
+      {
+        "topic": "Student loan repayment threshold and 12% rate",
+        "url": "https://www.ird.govt.nz/student-loans/living-in-new-zealand-with-a-student-loan/repaying-my-student-loan-when-i-earn-salary-or-wages"
+      },
+      {
+        "topic": "GST registration ($60,000 rolling 12-month threshold)",
+        "url": "https://www.ird.govt.nz/gst/registering-for-gst"
+      }
+    ]
+  },
+  "income_tax": {
+    "brackets": [
+      { "from_cents": 0, "to_cents": 1560000, "rate": 0.105 },
+      { "from_cents": 1560001, "to_cents": 5350000, "rate": 0.175 },
+      { "from_cents": 5350001, "to_cents": 7810000, "rate": 0.3 },
+      { "from_cents": 7810001, "to_cents": 18000000, "rate": 0.33 },
+      { "from_cents": 18000001, "to_cents": null, "rate": 0.39 }
+    ]
+  },
+  "acc_earners_levy": {
+    "rate": 0.0175,
+    "max_earnings_cents": 15664100,
+    "max_levy_cents": 274122
+  },
+  "student_loan": {
+    "rate": 0.12,
+    "annual_threshold_cents": 2412800,
+    "weekly_threshold_cents": 46400
+  },
+  "gst": {
+    "rate": 0.15,
+    "registration_threshold_cents": 6000000
+  },
+  "provisional_tax": {
+    "methods": ["standard", "estimation", "gst_ratio"],
+    "note": "Provisional tax for the current year is based on the previous year's residual income tax (uplift applies under the standard method). The method used must be named on every calculation receipt."
+  }
+}

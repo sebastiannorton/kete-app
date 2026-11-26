@@ -1,0 +1,79 @@
+[
+  {
+    "id": "mode.simple",
+    "title": "Simple mode",
+    "what": "Shows only the everyday features: capture, ledgers, dashboard, and the tax-time pack. Advanced features (forecasting, depreciation) are hidden.",
+    "why": "You want the essentials without extra clutter, and you open the app weekly at most.",
+    "when_not": "You want forecasting, depreciation, or deeper tax detail — switch to Advanced mode in Settings. Nothing is deleted when you switch."
+  },
+  {
+    "id": "mode.advanced",
+    "title": "Advanced mode",
+    "what": "Shows every feature, including the forecasting suite and depreciation helpers.",
+    "why": "You want to plan ahead or track asset depreciation for tax.",
+    "when_not": "You only need the basics — Simple mode hides the extras without removing any of your data."
+  },
+  {
+    "id": "toggle.invoicing",
+    "title": "Invoicing",
+    "what": "Turns on invoices, quotes, customers, and the money-owed widgets. When off, all of it is hidden.",
+    "why": "You bill clients and want Kete to create invoices and track who owes what.",
+    "when_not": "You do not invoice anyone (for example, you only have salary and side income) — leave it off. Your existing invoices are kept if you turn it off."
+  },
+  {
+    "id": "toggle.gst",
+    "title": "GST registered",
+    "what": "Tells Kete you are registered for GST. Invoices then must show your GST number and tax invoice wording, and the tax engine tracks GST.",
+    "why": "Your turnover passed $60,000 in a rolling 12 months, so you are registered for GST.",
+    "when_not": "You are under the $60,000 threshold and not registered. The dashboard still warns you as you approach it."
+  },
+  {
+    "id": "capture.split",
+    "title": "Split transaction",
+    "what": "Divides one bank line between personal and business, and across categories — for example 70% business, 30% personal for a phone bill.",
+    "why": "One purchase was partly for the business and partly for you, and you want both ledgers to be correct.",
+    "when_not": "The whole amount belongs to one side only — just pick one ledger and category."
+  },
+  {
+    "id": "transfer.drawing",
+    "title": "Drawing / transfer",
+    "what": "Moves money from the business to your personal account. It is not income and not an expense — it is just money changing pockets.",
+    "why": "You are paying yourself from the business.",
+    "when_not": "The money is a genuine business cost (an expense) or genuine business earnings (income) — use a normal transaction for those."
+  },
+  {
+    "id": "recurring",
+    "title": "Recurring transaction",
+    "what": "A transaction that repeats on a schedule, like rent, insurance, or a subscription. Kete shows what is due and posts it when it falls due.",
+    "why": "You have regular bills and want them visible and entered without retyping.",
+    "when_not": "The amount or date changes every time — enter those by hand."
+  },
+  {
+    "id": "attachment",
+    "title": "Receipt attachment",
+    "what": "A photo or PDF of the receipt, stored in a folder on this device and linked to the transaction.",
+    "why": "You want proof of the purchase kept with the transaction for tax time.",
+    "when_not": "There is no receipt (for example, a bank fee) — attachments are optional."
+  },
+  {
+    "id": "export.backup",
+    "title": "Backup",
+    "what": "Copies your database, attachments, invoice archive, and settings to a folder you choose (like a USB drive), and can restore and verify them.",
+    "why": "Everything lives on this device only, so a backup is your protection against losing the device.",
+    "when_not": "You have just backed up and nothing has changed — Kete nudges you if it has been a while."
+  },
+  {
+    "id": "export.context_pack",
+    "title": "Context Pack",
+    "what": "Exports a self-contained file of your financial summaries and calculation receipts, in full or sanitised (names and account details stripped), for pasting into a chatbot.",
+    "why": "You want a chatbot to answer a question about your numbers with your actual figures.",
+    "when_not": "You do not need AI help right now. The pack is a plain file on your device — Kete never sends anything anywhere."
+  },
+  {
+    "id": "export.tax_pack",
+    "title": "Tax-time pack",
+    "what": "One click builds everything IRD or your accountant needs for the year: ledgers, IR3-mapped summaries, GST summary if registered, and every calculation receipt.",
+    "why": "It is tax time and you want the whole pack with the maths shown, not a black box.",
+    "when_not": "It is not tax time — the pack is always available, but you only need it once a year."
+  }
+]

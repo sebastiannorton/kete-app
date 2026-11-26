@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Default capabilities for the main window: core defaults only. Every OS capability granted here widens the app's reach, so keep this list minimal.","local":true,"windows":["main"],"permissions":["core:default"]}}

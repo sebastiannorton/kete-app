@@ -1,0 +1,20 @@
+[package]
+name = "kete"
+version = "0.1.0"
+edition = "2024"
+description = "Offline desktop financial companion for NZ sole traders and individuals"
+
+# Offline guarantee: no HTTP client crate is ever added (enforced by
+# scripts/check-offline.sh in CI). Tauri itself adds no network capability
+# to the Rust side.
+
+[dependencies]
+tauri = "2"
+rusqlite = { version = "0.43", features = ["bundled", "chrono"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+uuid = { version = "1", features = ["v4"] }
+
+[build-dependencies]
+tauri-build = "2"
