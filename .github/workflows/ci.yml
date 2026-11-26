@@ -22,12 +22,13 @@ jobs:
         run: bash scripts/check-offline.sh
       - name: cargo test
         working-directory: src-tauri
-        run: cargo test 2>&1 | tee /tmp/cargo-test.log
-      - name: DEBUG annotate failure tail (visible via check-run annotations)
-        if: failure()
         run: |
-          grep -E "panicked|FAILED|failures:|error\[|^error" /tmp/cargo-test.log | tail -15 | while IFS= read -r l; do echo "::error::$l"; done
-          tail -5 /tmp/cargo-test.log | while IFS= read -r l; do echo "::error::$l"; done
+          cargo test 2>&1 | tee /tmp/cargo-test.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            grep -E "panicked|FAILED|failures:|^error|test result" /tmp/cargo-test.log | tail -25 | while IFS= read -r l; do echo "::error::$l"; done
+          fi
+          exit "$status"
       - name: cargo build (Tauri shell compiles)
         working-directory: src-tauri
         run: cargo build
