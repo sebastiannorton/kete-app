@@ -23,17 +23,11 @@ jobs:
       - name: cargo test
         working-directory: src-tauri
         run: cargo test 2>&1 | tee /tmp/cargo-test.log
-      - name: DEBUG push test log to branch on failure
+      - name: DEBUG annotate failure tail (visible via check-run annotations)
         if: failure()
         run: |
-          mkdir -p .ci-debug
-          cp /tmp/cargo-test.log .ci-debug/cargo-test.log
-          git config user.name "ci-debug"
-          git config user.email "ci-debug@localhost"
-          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "${{ secrets.GITHUB_TOKEN }}" | base64)"
-          git add .ci-debug/cargo-test.log
-          git commit -m "ci-debug: cargo test log" || true
-          git push "https://github.com/${{ github.repository }}.git" HEAD:ci-debug-log || true
+          grep -E "panicked|FAILED|failures:|error\[|^error" /tmp/cargo-test.log | tail -15 | while IFS= read -r l; do echo "::error::$l"; done
+          tail -5 /tmp/cargo-test.log | while IFS= read -r l; do echo "::error::$l"; done
       - name: cargo build (Tauri shell compiles)
         working-directory: src-tauri
         run: cargo build
